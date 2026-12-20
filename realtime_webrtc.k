@@ -1,6 +1,6 @@
 namespace realtime_webrtc;
 import std;
-import .internal.core;
+import .internal.realtime_webrtc_core;
 
 // State: 0=STABLE, 1=HAVE_LOCAL_OFFER, 2=HAVE_REMOTE_OFFER, 3=CLOSED
 struct PeerSignaling {
@@ -29,7 +29,7 @@ fn webrtc_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn negotiate(st: PeerSignaling&, ev: i64, polite: bool) -> NegotiateResult {
-    if !core::valid_event(ev) || st.state == 3 {
+    if !realtime_webrtc_core::valid_event(ev) || st.state == 3 {
         return NegotiateResult { ok: false, rc: 1, state: st.state, .. };
     }
     if ev == 0 { // LOCAL_OFFER
