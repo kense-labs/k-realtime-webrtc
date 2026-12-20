@@ -20,5 +20,23 @@ fn main() {
     // 03: answer completes negotiated generation
     let r3 = realtime_webrtc::negotiate(p, 2, true);
     assert(r3.ok && r3.state == 0 && p.generations == 2);
+    // diagnostic coverage
+    assert(realtime_webrtc::webrtc_diagnostic(0) == "ok");
+    assert(realtime_webrtc::webrtc_diagnostic(1) == "invalid_event_or_closed_peer");
+    assert(realtime_webrtc::webrtc_diagnostic(2) == "invalid_signaling_state_transition");
+    assert(realtime_webrtc::webrtc_diagnostic(3) == "offer_glare_rejected_impolite");
+    assert(realtime_webrtc::webrtc_diagnostic(99) == "unknown_webrtc_error");
+    assert(realtime_webrtc::webrtc_diagnostic(-1) == "unknown_webrtc_error");
+    // edge coverage
+    let e_ev = realtime_webrtc::negotiate(p, 9, true);
+    assert(!e_ev.ok && e_ev.rc == 1);
+    let e_la = realtime_webrtc::negotiate(p, 2, true);
+    assert(!e_la.ok && e_la.rc == 2);
+    let r_ro = realtime_webrtc::negotiate(p, 1, true);
+    assert(r_ro.ok && r_ro.state == 2 && !r_ro.rolled_back);
+    let e_lo = realtime_webrtc::negotiate(p, 0, true);
+    assert(!e_lo.ok && e_lo.rc == 2);
+    let e_ro2 = realtime_webrtc::negotiate(p, 1, true);
+    assert(!e_ro2.ok && e_ro2.rc == 2);
     print("E2E OK");
 }
