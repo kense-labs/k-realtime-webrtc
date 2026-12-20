@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `b0a91092d9c4d2474ab48349496daae3c14f488e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `635d3a4382742ebd7b57c062991079762843cf7b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为WebRTC Offer/Answer 信令状态机（STABLE/HAVE_LOCAL_OFFER/HAVE_REMOTE_OFFER/CLOSED）：防角色冲突（Glare）与合法迁移校验。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 9 个，为假的有 23 个。
 - 输入边界为四种信令状态与四种 SDP 事件（本地/远端 Offer/Answer）及礼让（polite）冲突裁决组合。
