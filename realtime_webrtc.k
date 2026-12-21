@@ -16,11 +16,11 @@ struct NegotiateResult {
     rolled_back: bool = false,
 }
 
-fn new_peer() -> PeerSignaling {
+inline fn new_peer() -> PeerSignaling {
     return PeerSignaling { state: 0, generations: 0, rollbacks: 0 };
 }
 
-fn webrtc_diagnostic(rc: i64) -> const u8[:] {
+inline fn webrtc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_event_or_closed_peer"; }
     if rc == 2 { return "invalid_signaling_state_transition"; }
@@ -28,7 +28,7 @@ fn webrtc_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_webrtc_error";
 }
 
-fn negotiate(st: PeerSignaling&, ev: i64, polite: bool) -> NegotiateResult {
+inline fn negotiate(st: PeerSignaling&, ev: i64, polite: bool) -> NegotiateResult {
     if !realtime_webrtc_core::valid_event(ev) || st.state == 3 {
         return NegotiateResult { ok: false, rc: 1, state: st.state, .. };
     }
